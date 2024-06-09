@@ -1,0 +1,66 @@
+openapi: 3.0.3
+info:
+  title: Connect4IfYouCan API
+  description: |-
+    The following attributes are a guidline to finish this YAML Data with Swagger.io
+    - Users with #PlayerIDs, Alias, Color & possibly IP & ?cookies saved Users? 
+    - Lobbys with their #LobbyIDs, Lobby-Name, Invite-Codes, Lobby-password, List of all Lobbys, Lobby-Rules & Players within that Lobby
+  contact:
+    email: d.reichert@oth-aw.de
+  version: 1.0.11
+servers:     
+  - url: https://git.oth-aw.de/802b/wae-2024ss-teamcyan-placeholder
+tags:
+  - name: user
+    description: Operations about user
+  - name: lobby
+    description: Operations about lobby
+    
+paths:
+  /user/:
+    get:
+      tags:
+        - user
+      summary: Find User by ID
+      description: Get a specific User 
+      operationId: getUserById
+      parameters:
+        - name: playerId
+          in: query
+          description: Data of the specific User
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'          
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid ID supplied
+      
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - alias
+      properties:
+        id:
+          type: integer
+          format: int64
+        alias:
+          type: string
+          example: myAlias
+        color:
+          type: string
+          example: Red
+        ip:
+          type: string
+          example: 192.27.789.220
