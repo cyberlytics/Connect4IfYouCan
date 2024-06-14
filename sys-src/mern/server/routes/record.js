@@ -6,16 +6,12 @@ import db from "../db/connection.js";
 // This help convert the id from string to ObjectId for the _id.
 import { ObjectId } from "mongodb";
 
-// router is an instance of the express router.
-// We use it to define our routes.
-// The router will be added as a middleware and will take control of requests starting with path /record.
+// router wirkt als MiddleWare und übernimmt Kontrolle von Requests
+//Request im Localhost -> bsp hier: localhost:5050/record/users 
 const router = express.Router();
 
-//FALLS DU API ZUGREIFFN WILLST -> bsp hier: localhost:5050/record/get
-//DU DARFST AUF KEINEN FALL DAS /record vergessen
-//DANIS ZUSATZ:
+//get ALL USERS
 router.get("/users", async (req, res) =>{
-    //vid
 
     let users=[]
 
@@ -27,13 +23,121 @@ router.get("/users", async (req, res) =>{
             res.status(200).send(users)
         })
         .catch(() => { 
-            res.status(500).send({error: "Could not fetch the docs."})
+            res.status(500).send({error: "Could not fetch the users."})
         })
-        
-        
+});
+
+//get ALL LOBBIES
+router.get("/lobbies", async(req, res) =>{
+
+    let lobbies=[]
+
+    db.collection("Lobbies")
+        .find()
+        .forEach(lobby => lobbies.push(lobby))
+        .then(() =>{
+            res.status(200).send(lobbies)
+        })
+        .catch(() => { 
+            res.status(500).send("error: Could not fetch the lobbies.")
+        })
+});
+
+//get 1 LOBBY
+router.get("/lobbies/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+    db.collection("Lobbies")
+        .findOne({_id: new ObjectId(req.params.id)})
+        .then(doc =>{
+            res.status(200).send(doc)
+        })
+        .catch(err =>{
+            res.status(500).send("error: Could not fetch the lobby")
+        })
+    } else{
+        res.status(500).send("Not a valid lobby id")
+    }
 });
 
 
+// CREATE new lobby innerhalb lobbies ( USE CASE: Spieler erstellt neue Lobby )
+router.post("/lobbies", async(req, res) =>{
+
+    try { //Nicht lobby=req.body, weil sonst falsche AttributNamen eingegeben und gespeichert werden können.
+        let lobby = {
+            code: req.body.code,
+            users: req.body.users,
+            settings: req.body.settings,
+        };
+
+    db.collection("Lobbies")
+        .insertOne(lobby)
+        .then(result => {
+            res.status(201).send(result)
+        })
+        .catch(err =>{
+            res.status(500).send("Could not create a new Document")
+        })} 
+        catch (err) {
+            console.error(err);
+            res.status(500).send("Error adding record");
+        }
+});
+
+// DELETE existing Lobby ( USE CASE: beide verlassen die Lobby )
+router.delete("/lobbies/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+        db.collection("Lobbies")
+            .deleteOne({_id: new ObjectId(req.params.id)})
+            .then(result =>{
+                res.status(200).send(result)
+            })
+            .catch(err =>{
+                res.status(500).send("error: Could not delete the lobby")
+            })
+        } else{
+            res.status(500).send("Not a valid lobby id")
+        }
+
+});
+
+// PATCH existing Lobby ( USE CASE: Neue Settings oder Neuer Spieler joined Lobby )
+router.patch("/lobbies/:id", async(req,res)=> {
+
+    try {
+        const query = { _id: new ObjectId(req.params.id) };
+        const updates = {
+            $set: {
+                code: req.body.code,
+                users: req.body.users,
+                settings: req.body.settings,
+            },
+        };
+
+    if(ObjectId.isValid(req.params.id)){
+
+        db.collection("Lobbies")
+            .updateOne(query, updates)
+            .then(result =>{
+                res.status(200).send(result)
+            })
+            .catch(err =>{
+                res.status(500).send("error: Could not update the lobby")
+            })
+        } else{
+            res.status(500).send("Not a valid lobby id")
+        }}
+        catch (err) {
+            console.error(err);
+            res.status(500).send("Error updating lobby");
+        }
+        
+});
+/*
 // This section will help you get a list of all the records.
 router.get("/", async (req, res) => {
     let collection = await db.collection("records");
@@ -103,5 +207,5 @@ router.delete("/:id", async (req, res) => {
         res.status(500).send("Error deleting record");
     }
 });
-
+*/
 export default router;
