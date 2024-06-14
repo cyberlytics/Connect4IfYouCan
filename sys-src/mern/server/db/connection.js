@@ -21,6 +21,6 @@ try {
     console.error(err);
 }
 
-let db = client.db("employees");
+let db = client.db("Connect4");
 
 export default db;

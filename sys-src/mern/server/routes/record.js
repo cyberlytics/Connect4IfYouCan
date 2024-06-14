@@ -11,6 +11,29 @@ import { ObjectId } from "mongodb";
 // The router will be added as a middleware and will take control of requests starting with path /record.
 const router = express.Router();
 
+//FALLS DU API ZUGREIFFN WILLST -> bsp hier: localhost:5050/record/get
+//DU DARFST AUF KEINEN FALL DAS /record vergessen
+//DANIS ZUSATZ:
+router.get("/users", async (req, res) =>{
+    //vid
+
+    let users=[]
+
+    db.collection("Users")
+        .find()
+        .sort({ alias: 1 })
+        .forEach(user => users.push(user))
+        .then(() =>{
+            res.status(200).send(users)
+        })
+        .catch(() => { 
+            res.status(500).send({error: "Could not fetch the docs."})
+        })
+        
+        
+});
+
+
 // This section will help you get a list of all the records.
 router.get("/", async (req, res) => {
     let collection = await db.collection("records");
