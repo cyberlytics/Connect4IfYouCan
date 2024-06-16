@@ -1,25 +1,32 @@
 const express = require('express');
 const http = require('http');
 const { Server } = require("socket.io");
-const cors = require('cors');
-
-const app = express();
+const cors = require('cors');  // Import the cors module
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({
-    origin: 'http://localhost:5173',
-    methods: ['GET', 'POST']
-}));
+const app = express();
 
+// Middleware
 app.use(express.urlencoded({ extended: true }));
 
+// Allow CORS for all origins
+app.use(cors());
+
+// Create HTTP server
 const server = http.createServer(app);
 
+// Set up Socket.io server with CORS settings
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
-        methods: ["GET", "POST"]
+        origin: "*",
+        methods: ["GET", "POST"],
+        credentials: true
     }
+});
+
+// App routes
+app.get('/', (req, res) => {
+    res.send('Hello World!');
 });
 
 let clientNo = 0;
@@ -27,26 +34,49 @@ let clientNo = 0;
 io.on("connection", (socket) => {
     console.log(`User Connected: ${socket.id}`);
     clientNo++;
-    console.log(`User Anzahl: ${clientNo}`);
-    
-    socket.on("join_room", (data) => {
-        socket.join(data);
-        console.log(`User with ID: ${socket.id} joined room: ${data}`);
+
+    socket.on("join_room", (data, name) => {
+        const room = io.sockets.adapter.rooms.get(data);
+        if (!room) {
+            console.log("You cannot join this room, it does not exist");
+            socket.emit("lobby_null");
+        } else {
+            if (room.size < 2) {
+                socket.join(data);
+                console.log(`Lobby size: ${room.size}`);
+                console.log(`User with ID: ${socket.id} joined room: ${data}`);
+                socket.emit("joined");
+                io.to(data).emit("userJoinsLobby", name, room.size);
+            } else {
+                console.log('Cannot join a full lobby');
+                socket.emit("lobby_voll");
+            }
+        }
+    });
+
+    socket.on("create_room", (data, name) => {
+        if (!io.sockets.adapter.rooms.get(data)) {
+            console.log(`Room ${data} was created`);
+            socket.join(data);
+            socket.emit('joined');
+        } else {
+            console.log("The room already exists");
+            socket.emit('roomalreadyexists');
+        }
     });
 
     socket.on("disconnect", () => {
         clientNo--;
-        console.log(`User Anzahl: ${clientNo}`);
+        console.log(`User count: ${clientNo}`);
         console.log("User Disconnected", socket.id);
     });
 });
 
 setInterval(() => {
     io.to('clock-room').emit('time', new Date());
-    console.log('Time emitted:', new Date());
 }, 1000);
 
-server.listen(PORT, err => {
+server.listen(PORT, (err) => {
     if (err) {
         console.log(err);
     } else {
