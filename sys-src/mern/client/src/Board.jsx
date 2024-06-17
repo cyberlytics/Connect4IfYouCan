@@ -46,23 +46,30 @@ const Board = () => {
 
     const handleClick = (columnIndex) => {
         if (winner) return;
-
+    
+        const column = board[columnIndex];
+        if (column[0] !== null) return;
+    
         const newBoard = board.map(row => row.slice());
+        let placed = false;
         for (let row = 5; row >= 0; row--) {
-            if (!newBoard[columnIndex][row]) {
-                newBoard[columnIndex][row] = currentPlayer;
-                break;
-            }
+          if (!newBoard[columnIndex][row]) {
+            newBoard[columnIndex][row] = currentPlayer;
+            placed = true;
+            break;
+          }
         }
-
-        const newWinner = checkWin(newBoard); // Renamed to newWinner
-        if (newWinner) {
+    
+        if (placed) {
+          const newWinner = checkWin(newBoard);
+          if (newWinner) {
             setWinner(newWinner);
-        } else {
+          } else {
             setCurrentPlayer(currentPlayer === 'red' ? 'yellow' : 'red');
+          }
+          setBoard(newBoard);
         }
-        setBoard(newBoard);
-    };
+      };
 
     return (
         <div>
