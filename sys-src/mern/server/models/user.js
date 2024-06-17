@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const userSchema = new mongoose.Schema ({
     alias: {type : String, required: true},
     ip: {type: String, required: true},
-    color: {type: String, required: true},
+    color: {type: String, required: true, default: "Red" },
 });
 
 const User = mongoose.model('User', userSchema);
