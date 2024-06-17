@@ -6,9 +6,16 @@ import db from "../db/connection.js";
 // This help convert the id from string to ObjectId for the _id.
 import { ObjectId } from "mongodb";
 
+// Importieren von Schemas, damit wichtiger Inhalt angegeben werden muss, bevor Field in DB gespeichert wird
+import User from '../models/user.js'; 
+import Lobby from '../models/lobbies.js';
+
 // router wirkt als MiddleWare und übernimmt Kontrolle von Requests
 //Request im Localhost -> bsp hier: localhost:5050/record/users 
 const router = express.Router();
+
+
+////////////////////////////////////////////////// USERS //////////////////////////////////////////////////
 
 //get ALL USERS
 router.get("/users", async (req, res) =>{
@@ -27,6 +34,25 @@ router.get("/users", async (req, res) =>{
         })
 });
 
+//get 1 User by id ( USE CASE: Man will den Namen wissen hinter der ID in der Lobby )
+router.get("/users/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+    db.collection("Users")
+        .findOne({_id: new ObjectId(req.params.id)})
+        .then(doc =>{
+            res.status(200).send(doc)
+        })
+        .catch(err =>{
+            res.status(500).send("error: Could not fetch the user")
+        })
+    } else{
+        res.status(500).send("Not a valid user id")
+    }
+});
+
+////////////////////////////////////////////////// LOBBIES //////////////////////////////////////////////////
 //get ALL LOBBIES
 router.get("/lobbies", async(req, res) =>{
 

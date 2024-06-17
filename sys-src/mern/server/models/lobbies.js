@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const lobbySchema = new mongoose.Schema ({
     code: {type: Number, required: true},
     users:{type: Array, required: true},
-    settings: { type: mongoose.SchemaTypes.ObjectId, required: true},
+    settings: { type: mongoose.SchemaTypes.ObjectId, required: true}, // ref: 'settings'
 });
 
 const Lobby = mongoose.model('Lobby', lobbySchema);
