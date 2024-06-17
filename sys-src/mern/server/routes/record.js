@@ -1,14 +1,16 @@
 import express from "express";
 
-// This will help us connect to the database
+// Verbindung zur Mongo_Datenbank
 import db from "../db/connection.js";
 
-// This help convert the id from string to ObjectId for the _id.
+// Hilft mit der Handhabung von der automatisch generierten ID von MongoDB
 import { ObjectId } from "mongodb";
 
 // Importieren von Schemas, damit wichtiger Inhalt angegeben werden muss, bevor Field in DB gespeichert wird
 import User from '../models/user.js'; 
 import Lobby from '../models/lobbies.js';
+import Setting from '../models/game_settings.js';
+import PowerUp from '../models/powerUps.js';
 
 // router wirkt als MiddleWare und übernimmt Kontrolle von Requests
 //Request im Localhost -> bsp hier: localhost:5050/record/users 
@@ -132,6 +134,7 @@ router.delete("/users/:id", async(req, res) =>{
 
 
 ////////////////////////////////////////////////// LOBBIES //////////////////////////////////////////////////
+
 //get ALL LOBBIES
 router.get("/lobbies", async(req, res) =>{
 
@@ -148,7 +151,7 @@ router.get("/lobbies", async(req, res) =>{
         })
 });
 
-//get 1 LOBBY
+//get 1 LOBBY by lobbyid
 router.get("/lobbies/:id", async(req, res) =>{
 
     if(ObjectId.isValid(req.params.id)){
@@ -245,7 +248,83 @@ router.patch("/lobbies/:id", async(req,res)=> {
 
 ////////////////////////////////////////////////// Settings //////////////////////////////////////////////////
 
+//get ALL Settings ( USE CASE: ANZEIGEN DER AUSWAHLLISTE VON SPIELEINSTELLUNGS-SCHABLONEN )
+router.get("/settings", async(req, res) =>{
+
+    let settings=[]
+
+    db.collection("Settings")
+        .find()
+        .forEach(setting => settings.push(setting))
+        .then(() =>{
+            res.status(200).send(settings)
+        })
+        .catch(() => { 
+            res.status(500).send("Error: Could not fetch the settings.")
+        })
+});
+
+// get 1 specific Setting by ID ( USE CASE: LOAD GAME WITH SPECIFIC SETTINGS )
+router.get("/settings/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+    db.collection("Settings")
+        .findOne({_id: new ObjectId(req.params.id)})
+        .then(doc =>{
+            res.status(200).send(doc)
+        })
+        .catch(err =>{
+            res.status(500).send("Error: Could not fetch the Settings")
+        })
+    } else{
+        res.status(500).send("Error: Not a valid Setting id")
+    }
+});
+
+// POST & DELTE & PATCH NOT NEEDED FOR SETTINGS.
+// -> Ein User kann nicht einfach eine neue Schablone für jeden Spieler erstellen oder löschen oder ändern.
+// Nur der Admin über die DB, kann das vollziehen
+// Benutzerdefinierte Spieleinstellungen für ein Game werden beim Server/Client gespeichert
+
+
 
 ////////////////////////////////////////////////// PowerUps //////////////////////////////////////////////////
+
+//get ALL PowerUps ( USE CASE: ANZEIGEN DER AUSWAHLLISTE VON POWERUPS, BEI DER ERSTELLUNG VON DEN GAME SETTINGS )
+router.get("/powerups", async(req, res) =>{
+
+    let powerups=[]
+
+    db.collection("Power_Ups")
+        .find()
+        .forEach(powerup => powerups.push(powerup))
+        .then(() =>{
+            res.status(200).send(powerups)
+        })
+        .catch(() => { 
+            res.status(500).send("Error: Could not fetch the Power_Ups.")
+        })
+});
+
+// get 1 specific PowerUp by ID ( USE CASE: LOAD available PowerUp for SPECIFIC Game_Settings )
+router.get("/powerups/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+    db.collection("Power_Ups")
+        .findOne({_id: new ObjectId(req.params.id)})
+        .then(doc =>{
+            res.status(200).send(doc)
+        })
+        .catch(err =>{
+            res.status(500).send("Error: Could not fetch the PowerUp")
+        })
+    } else{
+        res.status(500).send("Error: Not a valid PowerUp ID")
+    }
+});
+
+// POST & DELTE & PATCH NOT NEEDED FOR POWER_UPS. -> Siehe Oben, ähnlich bei Settings
 
 export default router;
