@@ -1,13 +1,19 @@
-const express = require('express');
-const http = require('http');
-const { Server } = require("socket.io");
-const cors = require('cors');  // Import the cors module
+import express from 'express';
+import http from 'http';
+import { Server } from 'socket.io';
+import cors from 'cors';  // Import the cors module
+import records from './routes/record.js';
+
 const PORT = process.env.PORT || 3000;
 
 const app = express();
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
+//db connection
+app.use(cors());
+app.use(express.json());
+app.use("/record", records);
 
 // Allow CORS for all origins
 app.use(cors());
