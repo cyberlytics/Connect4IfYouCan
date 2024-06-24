@@ -14,6 +14,14 @@ h1 {
     flex-direction: row;
 }
 
+.red {
+    color: red;
+  }
+  
+  .yellow {
+    color: yellow;
+  }
+
 /* src/Column.css */
 .column {
     display: flex;
@@ -39,3 +47,17 @@ h1 {
 .cell.yellow {
     background-color: yellow;
 }
+
+.cell.null {
+    background-color: lightgray;
+  }
+
+.winner {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  .chips {
+    margin-top: 10px;
+  }

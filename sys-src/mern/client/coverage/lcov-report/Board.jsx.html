@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98% </span>
+                <span class="strong">93.44% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>49/50</span>
+                <span class='fraction'>57/61</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">92% </span>
+                <span class="strong">86.48% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>23/25</span>
+                <span class='fraction'>32/37</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">94.23% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>41/41</span>
+                <span class='fraction'>49/52</span>
             </div>
         
             
@@ -153,12 +153,35 @@
 <a name='L88'></a><a href='#L88'>88</a>
 <a name='L89'></a><a href='#L89'>89</a>
 <a name='L90'></a><a href='#L90'>90</a>
-<a name='L91'></a><a href='#L91'>91</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">147x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -205,6 +228,10 @@
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">112x</span>
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-yes">16x</span>
@@ -219,6 +246,17 @@
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -243,6 +281,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { useState } from 'react';
 import Column from './Column';
 import './Board.css';
@@ -251,6 +293,8 @@ const Board = () =&gt; {
     const [board, setBoard] = useState(Array(7).fill(null).map(() =&gt; Array(6).fill(null)));
     const [currentPlayer, setCurrentPlayer] = useState('red');
     const [winner, setWinner] = useState(null);
+    const [redChips, setRedChips] = useState(10);
+    const [yellowChips, setYellowChips] = useState(10);
 &nbsp;
     const checkWin = (board) =&gt; {
         const directions = [
@@ -291,30 +335,45 @@ const Board = () =&gt; {
 &nbsp;
     const handleClick = (columnIndex) =&gt; {
         if (winner) return;
-    
+&nbsp;
         const column = board[columnIndex];
         <span class="missing-if-branch" title="if path not taken" >I</span>if (column[0] !== null) <span class="cstat-no" title="statement not covered" >return;</span>
-    
+&nbsp;
+        <span class="missing-if-branch" title="if path not taken" >I</span>if ((currentPlayer === 'red' &amp;&amp; redChips === 0) || (currentPlayer === 'yellow' &amp;&amp; yellowChips === 0)) {
+<span class="cstat-no" title="statement not covered" >            return; </span>// Current player has no chips left
+        }
+&nbsp;
         const newBoard = board.map(row =&gt; row.slice());
         let placed = false;
         for (let row = 5; row &gt;= 0; row--) {
-          if (!newBoard[columnIndex][row]) {
-            newBoard[columnIndex][row] = currentPlayer;
-            placed = true;
-            break;
-          }
+            if (!newBoard[columnIndex][row]) {
+                newBoard[columnIndex][row] = currentPlayer;
+                placed = true;
+                break;
+            }
         }
-    
+&nbsp;
         <span class="missing-if-branch" title="else path not taken" >E</span>if (placed) {
-          const newWinner = checkWin(newBoard);
-          if (newWinner) {
-            setWinner(newWinner);
-          } else {
-            setCurrentPlayer(currentPlayer === 'red' ? 'yellow' : 'red');
-          }
-          setBoard(newBoard);
+            const newWinner = checkWin(newBoard);
+            if (newWinner) {
+                setWinner(newWinner);
+            } else {
+                if (currentPlayer === 'red') {
+                    setRedChips(redChips - 1);
+                    <span class="missing-if-branch" title="if path not taken" >I</span>if (redChips - 1 === 0) {
+<span class="cstat-no" title="statement not covered" >                        setWinner('yellow');</span>
+                    }
+                } else {
+                    setYellowChips(yellowChips - 1);
+                    <span class="missing-if-branch" title="if path not taken" >I</span>if (yellowChips - 1 === 0) {
+<span class="cstat-no" title="statement not covered" >                        setWinner('red');</span>
+                    }
+                }
+                setCurrentPlayer(currentPlayer === 'red' ? 'yellow' : 'red');
+            }
+            setBoard(newBoard);
         }
-      };
+    };
 &nbsp;
     return (
         &lt;div&gt;
@@ -328,6 +387,10 @@ const Board = () =&gt; {
                     /&gt;
                 ))}
             &lt;/div&gt;
+            &lt;div className="chips"&gt;
+                &lt;p&gt;Red chips left: {redChips}&lt;/p&gt;
+                &lt;p&gt;Yellow chips left: {yellowChips}&lt;/p&gt;
+            &lt;/div&gt;
         &lt;/div&gt;
     );
 };
@@ -340,7 +403,7 @@ export default Board;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2024-06-20T13:15:54.581Z
+                at 2024-06-24T08:10:02.471Z
             </div>
         <script src="prettify.js"></script>
         <script>
