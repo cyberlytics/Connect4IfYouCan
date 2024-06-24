@@ -1,0 +1,41 @@
+{
+ 
+  "type": "module",
+ 
+  "scripts": {
+ 
+   
+  "test": "jest"
+ 
+  },
+ 
+  "scriptsComments": {
+ 
+   
+  "start": "npm test now runs my tests"
+ 
+  },
+ 
+  "devDependencies": {
+ 
+   
+  "@babel/preset-env": "^7.24.7",
+ 
+   
+  "babel-jest": "^29.7.0",
+ 
+   
+  "jest": "^29.7.0",
+ 
+   
+  "mongodb-memory-server": "^9.3.0"
+ 
+  },
+ 
+  "dependencies": {
+ 
+   
+  "mongoose": "^8.4.3"
+ 
+  }
+}
