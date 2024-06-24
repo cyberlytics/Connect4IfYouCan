@@ -5,36 +5,38 @@ import User from '../server/models/user.js';
 //import db from '../server/db/connection.js';
 
 
-let mongoServer;
+let mongo = null;
 jest.setTimeout(30000);
 
 beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create();
-    const uri = await mongoServer.getUri(); 
+    mongo = await MongoMemoryServer.create();
+    const uri = await mongo.getUri(); 
 
     await mongoose.connect(uri);
 
     //mongoose.set('bufferCommands', true);
 }, 30000);
 
-beforeEach(async () => {
-    const collections = await mongoose.connection.db.collections();
-  
-    for (let collection of collections) {
-      await collection.deleteMany({});
-    }
+afterEach(async () => {
+    
+        if (mongo) {
+          const collections = await mongoose.connection.db.collections();
+          for (let collection of collections) {
+            await collection.remove();
+          }
+        }
   });
 
 afterAll(async () => {
     await mongoose.disconnect();
-    await mongoServer.stop();
+    await mongo.stop();
 });
 
 describe('User Model Test', () => {
 
     it("create & save user successfully", async () => {
         const userData = { alias: "KingKong", ip: "27.11.1999", color: "Black" };
-        const validUser = new User(userData);
+        const validUser =await User(userData);
         const savedUser = await validUser.save();
 
         // Object Id should be defined when successfully saved to MongoDB.
