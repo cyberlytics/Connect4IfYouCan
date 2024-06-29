@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Column from './Column';
 import './Board.css';
+import { useLocation } from 'react-router-dom';
+import io from 'socket.io-client';
+
+const socket = io('http://localhost:3000');
 
 const Board = () => {
     const [board, setBoard] = useState(Array(7).fill(null).map(() => Array(6).fill(null)));
@@ -8,84 +12,36 @@ const Board = () => {
     const [winner, setWinner] = useState(null);
     const [redChips, setRedChips] = useState(10);
     const [yellowChips, setYellowChips] = useState(10);
+    const [playerColor, setPlayerColor] = useState(null);
 
-    const checkWin = (board) => {
-        const directions = [
-            { x: 1, y: 0 }, // horizontal
-            { x: 0, y: 1 }, // vertical
-            { x: 1, y: 1 }, // diagonal down-right
-            { x: 1, y: -1 } // diagonal up-right
-        ];
-
-        for (let col = 0; col < 7; col++) {
-            for (let row = 0; row < 6; row++) {
-                const player = board[col][row];
-                if (!player) continue;
-
-                for (let { x, y } of directions) {
-                    let count = 1;
-                    for (let k = 1; k < 4; k++) {
-                        const newCol = col + x * k;
-                        const newRow = row + y * k;
-                        if (
-                            newCol >= 0 && newCol < 7 &&
-                            newRow >= 0 && newRow < 6 &&
-                            board[newCol][newRow] === player
-                        ) {
-                            count++;
-                        } else {
-                            break;
-                        }
-                    }
-                    if (count === 4) {
-                        return player;
-                    }
-                }
-            }
+    const location = useLocation();
+    useEffect(() => {
+        if (location.state && location.state.color) {
+            setPlayerColor(location.state.color);
         }
-        return null;
-    };
+    }, [location.state]);
+
+    useEffect(() => {
+        socket.on('update_game', (gameState) => {
+            setBoard(gameState.board);
+            setCurrentPlayer(gameState.currentPlayer);
+            setRedChips(gameState.redChips);
+            setYellowChips(gameState.yellowChips);
+            setWinner(gameState.winner);
+        });
+
+        return () => {
+            socket.off('update_game');
+        };
+    }, []);
 
     const handleClick = (columnIndex) => {
-        if (winner) return;
-
-        const column = board[columnIndex];
-        if (column[0] !== null) return;
-
-        if ((currentPlayer === 'red' && redChips === 0) || (currentPlayer === 'yellow' && yellowChips === 0)) {
-            return; // Current player has no chips left
+        console.log(`Column clicked: ${columnIndex} by ${playerColor}`);
+        if (winner || currentPlayer !== playerColor) {
+            console.log("It's not your turn or the game has been won.");
+            return;
         }
-
-        const newBoard = board.map(row => row.slice());
-        let placed = false;
-        for (let row = 5; row >= 0; row--) {
-            if (!newBoard[columnIndex][row]) {
-                newBoard[columnIndex][row] = currentPlayer;
-                placed = true;
-                break;
-            }
-        }
-
-        if (placed) {
-            const newWinner = checkWin(newBoard);
-            if (newWinner) {
-                setWinner(newWinner);
-            } else {
-                if (currentPlayer === 'red') {
-                    setRedChips(redChips - 1);
-                    if (redChips - 1 === 0) {
-                        setWinner('yellow');
-                    }
-                } else {
-                    setYellowChips(yellowChips - 1);
-                    if (yellowChips - 1 === 0) {
-                        setWinner('red');
-                    }
-                }
-                setCurrentPlayer(currentPlayer === 'red' ? 'yellow' : 'red');
-            }
-            setBoard(newBoard);
-        }
+        socket.emit('make_move', columnIndex, playerColor);
     };
 
     return (

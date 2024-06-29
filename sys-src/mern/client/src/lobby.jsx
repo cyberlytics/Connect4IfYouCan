@@ -36,8 +36,9 @@ const Lobby = () => {
       console.log(`User ${name} joined the room. Room size: ${size} out of 2.`);
     });
 
-    socket.on('joined', () => {
-      navigate('/Room');
+    socket.on('joined', (color) => {
+      console.log(`Assigned player color: ${color}`);
+      navigate('/Room', { state: { color } });
     });
 
     return () => {
@@ -83,4 +84,3 @@ const Lobby = () => {
 };
 
 export default Lobby;
-

@@ -1,12 +1,17 @@
 import React from 'react';
-import Board from './Board'
+import { useLocation } from 'react-router-dom';
+import Board from './Board';
 
-function Room(){
-    return(
-        <div>
-            <h1>Room</h1>
-            <Board/>
-        </div>
-    )
+function Room() {
+  const location = useLocation();
+  const { color } = location.state || {};
+
+  return (
+    <div>
+      <h1>Room</h1>
+      <Board playerColor={color} />
+    </div>
+  );
 }
+
 export default Room;
