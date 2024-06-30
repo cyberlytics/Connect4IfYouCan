@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import User from '../server/models/user.js';
+import User from '../models/user.js';
 
 //import db from '../server/db/connection.js';
 
