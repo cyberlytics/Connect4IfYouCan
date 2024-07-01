@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
+import './lobby.css'; 
 
 const socket = io('http://localhost:3000');
 
@@ -64,21 +65,28 @@ const Lobby = () => {
   };
 
   return (
-    <div>
-      <input
-        type="text"
-        placeholder="Username"
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
-      <input
-        type="text"
-        placeholder="Room"
-        value={room}
-        onChange={(event) => setRoom(event.target.value)}
-      />
-      <button onClick={joinRoom}>Join a Room</button>
-      <button onClick={createRoom}>Create a Room</button>
+    <div className="lobby-container">
+      <h1 className="title">Connect4IfYouCan</h1>
+      <div className="input-container">
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          className="input"
+        />
+        <input
+          type="text"
+          placeholder="Room"
+          value={room}
+          onChange={(event) => setRoom(event.target.value)}
+          className="input"
+        />
+      </div>
+      <div className="button-container">
+        <button onClick={joinRoom} className="button">Join a Room</button>
+        <button onClick={createRoom} className="button">Create a Room</button>
+      </div>
     </div>
   );
 };
