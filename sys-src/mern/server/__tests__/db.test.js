@@ -167,7 +167,6 @@ describe('Lobby Schema Test', () => {
         const invalidSetting = new Setting(settingData);
         await invalidSetting.save();
       } catch (error) {
-        console.error('Error:', error); // Log the error
         err = error;
       }
   

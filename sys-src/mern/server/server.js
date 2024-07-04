@@ -185,3 +185,5 @@ server.listen(PORT, (err) => {
         console.log('Server running on Port', PORT);
     }
 });
+
+export default app;

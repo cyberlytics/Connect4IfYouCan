@@ -14,7 +14,7 @@ const lobbySchema = new mongoose.Schema ({
         }
       },
     settings: { type: mongoose.SchemaTypes.ObjectId, required: true}, // ref: 'settings'
-});
+}, { collection: 'Lobbies' });
 
 const Lobby = mongoose.model('Lobby', lobbySchema);
 

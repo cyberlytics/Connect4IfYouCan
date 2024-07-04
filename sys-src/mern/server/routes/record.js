@@ -22,7 +22,7 @@ const router = express.Router();
 //get ALL USERS
 router.get("/users", async (req, res) =>{
 
-    let users=[]
+    let users=[];
 
     db.collection("Users")
         .find()
@@ -67,7 +67,7 @@ router.post("/users", async(req, res) =>{
     db.collection("Users")
         .insertOne(new_user)
         .then(result => {
-            res.status(201).send(result)
+            res.status(201).send({result, new_user})
         })
         .catch(err =>{
             res.status(500).send("Error: Could not create a new User")
@@ -182,7 +182,7 @@ router.post("/lobbies", async(req, res) =>{
     db.collection("Lobbies")
         .insertOne(new_lobby)
         .then(result => {
-            res.status(201).send(result)
+            res.status(201).send({result, new_lobby})
         })
         .catch(err =>{
             res.status(500).send("Error: Could not create a new Lobby")
@@ -239,7 +239,6 @@ router.patch("/lobbies/:id", async(req,res)=> {
             res.status(500).send("Error: Not a valid lobby id")
         }}
         catch (err) {
-            console.error(err);
             res.status(500).send("Error: Not updating lobby");
         }
         

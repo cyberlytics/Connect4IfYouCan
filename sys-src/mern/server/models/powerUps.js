@@ -6,7 +6,7 @@ const power_upsSchema = new mongoose.Schema ({
     name: { type: String, required: true},
     description: {type: String, required: true},
 
-});
+}, { collection: 'Power_Ups' });
 
 const PowerUp = mongoose.model('PowerUp', power_upsSchema);
 
