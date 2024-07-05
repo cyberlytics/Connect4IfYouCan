@@ -1,52 +1,39 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
-import './lobby.css'; 
+import './lobby.css';
 
 const socket = io('http://localhost:3000');
-
-socket.on('connect', () => console.log('Connected:', socket.id));
-socket.on('connect_error', () => {
-  setTimeout(() => socket.connect(), 5000);
-});
-socket.on('disconnect', () => console.log('Server disconnected'));
-
-socket.on('lobby_null', () => {
-  console.log('This room does not exist, create a room or search for an existing room.');
-});
-
-socket.on('lobby_voll', () => {
-  console.log('The room is full.');
-});
-
-socket.on('roomalreadyexists', () => {
-  console.log('The room already exists.');
-});
 
 const Lobby = () => {
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [room, setRoom] = useState('');
-  const [players, setPlayers] = useState([]);
-  const [roomSize, setRoomSize] = useState(null);
 
   useEffect(() => {
-    socket.on('userJoinsLobby', (name, size) => {
-      setRoomSize(size);
-      setPlayers((prevPlayers) => [...prevPlayers, name]);
-      console.log(`User ${name} joined the room. Room size: ${size} out of 2.`);
+    socket.on('joined', (color, isFirstPlayer, name) => {
+      navigate('/WaitingRoom', { state: { color, username: name } });
     });
 
-    socket.on('joined', (color) => {
-      console.log(`Assigned player color: ${color}`);
-      navigate('/Room', { state: { color } });
+    socket.on('lobby_null', () => {
+      alert('This room does not exist, please create a room or search for an existing room.');
+    });
+
+    socket.on('lobby_voll', () => {
+      alert('The room is full.');
+    });
+
+    socket.on('roomalreadyexists', () => {
+      alert('The room already exists.');
     });
 
     return () => {
-      socket.off('userJoinsLobby');
       socket.off('joined');
+      socket.off('lobby_null');
+      socket.off('lobby_voll');
+      socket.off('roomalreadyexists');
     };
-  }, [navigate, players]);
+  }, [navigate]);
 
   const joinRoom = () => {
     if (username !== '' && room !== '') {

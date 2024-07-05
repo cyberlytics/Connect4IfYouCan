@@ -1,0 +1,112 @@
+
+.winning-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+ 
+  .title {
+    font-size: 4em;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+ 
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+ 
+  .winner-text {
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    animation: winnerAnimation 1.5s infinite;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  }
+  
+  
+  .draw-text {
+    font-size: 3em;
+    font-weight: bold;
+    color: #e67e22;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  }
+  
+  
+  @keyframes winnerAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+
+  .winner-text.red {
+    color: #e74c3c; 
+  }
+  
+  .winner-text.yellow {
+    color: #f1c40f; 
+  }
+  
+  
+  .button {
+    margin-top: 1rem;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    background-color: #2980b9;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  
+
+  .button:hover {
+    background-color: #1f6391;
+    transform: scale(1.05);
+  }
+  
+  
+  .button:active {
+    background-color: #154d6e;
+    transform: scale(0.98);
+  }
+  
+  
+  @media (max-width: 600px) {
+    .title {
+      font-size: 3em;
+    }
+  
+    .winner-text, .draw-text {
+      font-size: 2.5em;
+    }
+  
+    .button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+    }
+  }
+   
