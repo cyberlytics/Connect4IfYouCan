@@ -1,6 +1,4 @@
-// src/api/userApi.js
-
-import axiosInstance from '/axios';
+import axiosInstance from './axios';
 
 
 ////////////////////////////////////////////////// USERS //////////////////////////////////////////////////
@@ -32,7 +30,7 @@ export const getUserById = async (id) => {
 export const createUser = async (user) => {
   try {
     const response = await axiosInstance.post('/users', user);
-    return response.data;
+    return response.data.new_user;
   } catch (error) {
     console.error('Error creating user:', error);
     throw error;

@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
+<<<<<<< HEAD
 import './lobby.css';
+=======
+import './lobby.css'; 
+import { createUser } from './axios_api/api';
+>>>>>>> 8f06de224c8cd8e7b17e412da8847584075321b3
 
 const socket = io('http://localhost:3000');
 
@@ -37,6 +42,7 @@ const Lobby = () => {
 
   const joinRoom = () => {
     if (username !== '' && room !== '') {
+      createUser({ alias: username, ip: '192.168.1.1', color: 'Türkis' }); // Frabe muss speater eingestellt werden
       socket.emit('join_room', room, username);
     } else {
       alert('Please enter both a username and a room.');
@@ -45,6 +51,7 @@ const Lobby = () => {
 
   const createRoom = () => {
     if (username !== '' && room !== '') {
+      createUser({ alias: username, ip: '192.168.1.1', color: 'Türkis' });  // Farbe muss spaeter eingestellt werden
       socket.emit('create_room', room, username);
     } else {
       alert('Please enter both a username and a room.');

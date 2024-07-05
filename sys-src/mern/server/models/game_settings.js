@@ -11,7 +11,7 @@ const settingsSchema = new mongoose.Schema ({
     power_ups:{type: Array, required: true},
 
   
-});
+}, { collection: 'Settings' });
 
 const Setting = mongoose.model('Setting', settingsSchema);
 
