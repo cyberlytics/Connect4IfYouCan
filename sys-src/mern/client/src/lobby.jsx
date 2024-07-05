@@ -1,12 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
-<<<<<<< HEAD
-import './lobby.css';
-=======
 import './lobby.css'; 
 import { createUser } from './axios_api/api';
->>>>>>> 8f06de224c8cd8e7b17e412da8847584075321b3
 
 const socket = io('http://localhost:3000');
 

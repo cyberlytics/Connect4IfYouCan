@@ -2,6 +2,7 @@ import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
+import records from './routes/record.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use("/record", records);
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -245,11 +247,8 @@ io.on('connection', (socket) => {
   });
 });
 
-<<<<<<< HEAD
 server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
-a
-=======
+
 export default app;
->>>>>>> 8f06de224c8cd8e7b17e412da8847584075321b3
