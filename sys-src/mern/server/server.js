@@ -245,11 +245,8 @@ io.on('connection', (socket) => {
   });
 });
 
-<<<<<<< HEAD
 server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 a
-=======
 export default app;
->>>>>>> 8f06de224c8cd8e7b17e412da8847584075321b3
